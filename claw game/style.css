@@ -1,0 +1,281 @@
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    min-height: 100vh;
+    background: #87CEEB;
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.machine {
+    width: 100%;
+    max-width: 420px;
+    background: #7542b5;
+    border: 5px solid #ffc857;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 28px;
+    color: #ffe078;
+    margin: 5px 0;
+}
+
+p {
+    font-size: 14px;
+}
+
+.play-area {
+    height: 260px;
+    position: relative;
+    overflow: hidden;
+    background: #cce9f5;
+    border: 4px solid #38245e;
+    border-radius: 10px;
+}
+
+.rail {
+    position: absolute;
+    top: 8px;
+    width: 100%;
+    height: 10px;
+    background: #64748b;
+}
+
+#claw {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 48px;
+    transform: translateX(-50%);
+    transition: left 0.25s ease;
+    z-index: 5;
+}
+
+#cable {
+    width: 5px;
+    height: 35px;
+    margin: auto;
+    background: #475569;
+    transition: height 0.8s ease;
+}
+
+.claw-head {
+    position: relative;
+    height: 35px;
+}
+
+.claw-head::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 13px;
+    background: #64748b;
+    border: 2px solid #334155;
+    border-radius: 4px;
+    left: 10px;
+    top: 0;
+}
+
+.claw-head::after {
+    content: "";
+    position: absolute;
+    width: 29px;
+    height: 25px;
+    border-left: 6px solid #475569;
+    border-right: 6px solid #475569;
+    border-radius: 0 0 45% 45%;
+    left: 4px;
+    top: 10px;
+    transition: transform 0.2s;
+}
+
+#claw.grabbing .claw-head::after {
+    transform: scaleX(0.65);
+}
+
+.gift {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 3px;
+    background: var(--gift-color);
+    box-shadow: inset -4px -4px #00000020;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    width: 8px;
+    height: 100%;
+    background: #ffdb65;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 8px;
+    background: #ffdb65;
+}
+.bow {
+    position: absolute;
+    top: -9px;
+    left: 7px;
+    width: 22px;
+    height: 11px;
+    border: 3px solid #ffdb65;
+    border-radius: 50%;
+}
+
+.held-gift {
+    position: absolute;
+    top: 100%;
+    left: 6px;
+}
+
+.prize-slot {
+    margin: 10px auto;
+    padding: 10px;
+    min-height: 45px;
+    background: #211536;
+    border: 2px solid #ffc857;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+#collectedGift {
+    display: block;
+    font-size: 28px;
+}
+
+#message {
+    min-height: 32px;
+    font-size: 14px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.controls button {
+    flex: 1;
+    background: #40d9ff;
+    color: #14243d;
+}
+
+#dropBtn {
+    width: 100%;
+    margin-top: 10px;
+    background: #ff426d;
+    color: white;
+}
+
+.reward {
+    background: #211536;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 15px;
+}
+
+.reward p {
+    margin: 5px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#prize {
+    margin: 8px;
+    font-size: 36px;
+    color: #65ff9a;
+}
+
+#flower {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    margin: 10px auto;
+    border-radius: 8px;
+}
+
+#resetBtn {
+    width: 100%;
+    margin-top: 12px;
+    background: #ffc857;
+    color: #38245e;
+}
+
+#prize.jackpot {
+    color: #ffdb65;
+    animation: jackpot 0.6s infinite alternate;
+}
+
+#prize.flower-prize {
+    color: #9ccfff;
+    font-size: 24px;
+}
+
+@keyframes jackpot {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+@media (max-width: 360px) {
+    .machine {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .gift {
+        width: 30px;
+        height: 30px;
+    }
+}
