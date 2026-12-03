@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Claw</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="machine">
+
+        <h1>🎁 Lucky Claw 🎁</h1>
+        <p>Grab a gift to reveal your prize!</p>
+
+        <div class="play-area" id="playArea">
+
+            <div class="rail"></div>
+
+            <div id="claw">
+                <div id="cable"></div>
+                <div class="claw-head"></div>
+            </div>
+
+            <div id="gifts"></div>
+
+        </div>
+
+        <div class="prize-slot">
+            <span id="collectedGift"></span>
+            PRIZE COLLECTION
+        </div>
+
+        <p id="message">Move the claw over a gift!</p>
+
+        <div class="controls">
+            <button id="leftBtn">◀ LEFT</button>
+            <button id="rightBtn">RIGHT ▶</button>
+        </div>
+
+        <button id="dropBtn">DROP CLAW</button>
+
+        <div class="reward">
+
+            <p>YOUR PRIZE</p>
+
+            <h2 id="prize">$0</h2>
+
+            <img
+                id="flower"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3BudGT1q3BgSE0JD2vg2tPV1CsfT6oOe-9xXo279W-CXLG3rbn7Ldj2E&s=10"
+                alt="Blue Hydrangea"
+                hidden
+            >
+
+        </div>
+
+        <button id="resetBtn" hidden>PLAY AGAIN</button>
+
+    </div>
+
+    <script src="./script.js" defer></script>
+
+</body>
+</html>
